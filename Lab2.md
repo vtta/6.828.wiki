@@ -169,3 +169,47 @@ pde_t entry_pgdir[NPDENTRIES] = {
 
 
 
+# Challenge 
+
+```
+Welcome to the JOS kernel monitor!
+Type 'help' for a list of commands.
+K> help
+help - Display this list of commands
+kerninfo - Display information about the kernel
+backtrace - Display the stack backtrace
+page - Display page mapping and set or clear flag bits
+K> page
+Usage:
+    page show begin_address [end_address]
+    page set virtual_address [G] [PS] [D] [A] [PCD] [PWT] [U] [W] [P]
+    page clear virtual_address [G] [PS] [D] [A] [PCD] [PWT] [U] [W] [P]
+Welcome to the JOS kernel monitor!
+Type 'help' for a list of commands.
+K> page show f0121000
+VA       Entry    PA       Flags
+f0121000 f03ff484 00121000 -------W
+K> page show f0121000 f0124000
+VA       Entry    PA       Flags
+f0121000 f03ff484 00121000 -------W
+f0122000 f03ff488 00122000 --DA---W
+f0123000 f03ff48c 00123000 -------W
+f0124000 f03ff490 00124000 -------W
+K> page set f0121000 A U D
+f0121000 f03ff484 --DA--UW
+K> page show f0121000 f0124000
+VA       Entry    PA       Flags
+f0121000 f03ff484 00121000 --DA--UW
+f0122000 f03ff488 00122000 --DA---W
+f0123000 f03ff48c 00123000 -------W
+f0124000 f03ff490 00124000 -------W
+K> page clear f0121000 A U W
+f0121000 f03ff484 --D-----
+K> page show f0121000 f0124000
+VA       Entry    PA       Flags
+f0121000 f03ff484 00121000 --D-----
+f0122000 f03ff488 00122000 --DA---W
+f0123000 f03ff48c 00123000 -------W
+f0124000 f03ff490 00124000 -------W
+```
+
